@@ -1,0 +1,30 @@
+/* Ergänzungen der Spiel-Seite zu ../style.css */
+.back{display:inline-block;margin-bottom:28px;font:400 13px var(--mono);color:var(--soft);border-bottom:1px solid var(--line)}
+.back:hover{color:var(--ink);border-color:var(--ink)}
+.side h1{font-size:clamp(34px,5vw,46px)}
+
+.game{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg)}
+#game{display:block;width:100%;height:auto;aspect-ratio:256/110;image-rendering:pixelated;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+#game:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.game-live{margin-top:12px}
+
+/* Knöpfe nur auf Touch-Geräten */
+.pad{display:none;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pad button{font:500 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 0;touch-action:none;-webkit-user-select:none;user-select:none}
+.pad button:active{background:var(--pill);border-color:var(--soft)}
+@media (pointer:coarse){.pad{display:grid}}
+
+.keys{display:grid}
+.keys li{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.keys li:last-child{border-bottom:1px solid var(--line)}
+.keys span{color:var(--ink)}
+@media (min-width:640px){.keys li{grid-template-columns:220px minmax(0,1fr);gap:24px}}
+kbd{font:400 12px var(--mono);color:var(--ink);background:var(--pill);border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+.inline{border-bottom:1px solid var(--dim)}
+.inline:hover{border-color:var(--ink)}
+#boerde p{max-width:60ch}
+
+/* Desktop: mehr Platz fürs Spielfeld */
+@media (min-width:1024px){
+  .page{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:56px}
+}

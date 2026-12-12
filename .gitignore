@@ -1,0 +1,20 @@
+# Whitelist: Nur die öffentliche Website landet im Repo.
+# Alles andere (README mit privaten Notizen, github/, .claude/) bleibt lokal.
+/*
+!/.gitignore
+!/.nojekyll
+!/CNAME
+!/index.html
+!/impressum.html
+!/datenschutz.html
+!/favicon.svg
+!/fonts.css
+!/style.css
+!/fonts/
+!/img/
+!/rechner/
+!/spiel/
+
+# Private Unterlagen: niemals veröffentlichen
+dokumente/
+Dokumente/

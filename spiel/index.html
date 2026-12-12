@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Katze in der Börde · ein kleines Laufspiel · Dave Foksa</title>
+<meta name="description" content="Ein kleines Laufspiel im Browser: Eine Katze läuft durch die Magdeburger Börde, springt über Zuckerrüben und Strohballen und duckt sich vor dem Rotmilan. Ohne Cookies, ohne Tracking.">
+<link rel="canonical" href="https://dave.foksa.de/spiel/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="spiel.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<div class="spot" aria-hidden="true"></div>
+<div class="proto">Prototyp</div>
+
+<div class="page">
+  <header class="side">
+    <div>
+      <a class="back" href="../">← Dave Foksa</a>
+      <h1>Katze in der Börde</h1>
+      <p class="role">Ein kleines Laufspiel.</p>
+      <p class="tagline">Die Katze läuft über die Felder der Börde. Über Zuckerrüben, Strohballen und Feldsteine springen, vor dem Rotmilan ducken, unterwegs Mäuse fangen.</p>
+      <nav class="toc" aria-label="Inhalt">
+        <a href="#spiel">Spiel</a>
+        <a href="#steuerung">Steuerung</a>
+        <a href="#boerde">Die Börde</a>
+      </nav>
+    </div>
+    <ul class="social">
+      <li><a href="mailto:dave@foksa.de">dave@foksa.de</a></li>
+      <li><a href="../">Über mich</a></li>
+    </ul>
+  </header>
+
+  <main class="main" id="inhalt">
+
+    <section id="spiel" aria-labelledby="h-spiel">
+      <h2 class="label" id="h-spiel">Spiel</h2>
+      <div class="game">
+        <canvas id="game" width="768" height="330" tabindex="0" role="img"
+          aria-label="Laufspiel: Eine Katze läuft durch die Börde. Leertaste oder Pfeil nach oben zum Springen, Pfeil nach unten zum Ducken, P für Pause."
+          aria-describedby="game-live">Das Spiel braucht JavaScript und Canvas.</canvas>
+      </div>
+      <div class="pad" aria-hidden="true">
+        <button type="button" data-act="jump" tabindex="-1">Springen</button>
+        <button type="button" data-act="duck" tabindex="-1">Ducken</button>
+      </div>
+      <p id="game-live" class="note game-live" aria-live="polite">Ins Spielfeld klicken oder tippen, um zu starten.</p>
+    </section>
+
+    <section id="steuerung" aria-labelledby="h-steuer">
+      <h2 class="label" id="h-steuer">Steuerung</h2>
+      <ul class="keys">
+        <li><span><kbd>Leertaste</kbd> <kbd>↑</kbd> oder Tippen</span>Springen. Länger halten springt höher.</li>
+        <li><span><kbd>↓</kbd> oder nach unten wischen</span>Ducken. In der Luft schneller landen.</li>
+        <li><span><kbd>P</kbd> oder <kbd>Esc</kbd></span>Pause. Das Spiel hält auch an, wenn das Fenster in den Hintergrund geht.</li>
+        <li><span>Maus fangen</span>25 Extrapunkte.</li>
+      </ul>
+      <p class="note after">Der Rekord gilt nur, bis die Seite neu geladen wird. Es wird nichts gespeichert, weder Cookies noch Daten im Browser.</p>
+    </section>
+
+    <section id="boerde" aria-labelledby="h-boerde">
+      <h2 class="label" id="h-boerde">Die Börde</h2>
+      <p>Die Magdeburger Börde ist flach, weit und hat einige der fruchtbarsten Böden Deutschlands. Deshalb wachsen hier Zuckerrüben, und im Herbst liegen sie in langen Mieten am Feldrand. Am Horizont drehen sich Windräder, auf den Wegen sind Traktoren unterwegs.</p>
+      <p>Im Hintergrund des Spiels tauchen Dorfkirchen, Kartoffelfeste und Erntedankfeste mit Erntekrone auf. Hier wohne ich, und hier sind auch die <a class="inline" href="https://oklab-boerde.de/">Datenportale des OK Lab Börde</a> entstanden.</p>
+      <p>Das Spiel ist von Hand gebaut: ein Canvas, etwa 400 Zeilen JavaScript, ohne Bibliothek. Die Pixelgrafik ist selbst gezeichnet.</p>
+    </section>
+
+  </main>
+</div>
+<footer class="foot">
+  <p>Von Hand gebaut, ohne Framework. Gesetzt in IBM Plex, selbst gehostet. Keine Cookies, kein Tracking, nichts von fremden Servern.</p>
+  <p><a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p>
+</footer>
+
+<script src="spiel.js"></script>
+<script>
+{
+  const spot=document.querySelector('.spot');
+  if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    addEventListener('pointermove',e=>{spot.style.setProperty('--x',e.clientX+'px');spot.style.setProperty('--y',e.clientY+'px')},{passive:true});
+  }
+  const links=[...document.querySelectorAll('.toc a')];
+  const obs=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){links.forEach(a=>{const on=a.hash==='#'+e.target.id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}}},{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('main section').forEach(s=>obs.observe(s));
+}
+</script>
+</body>
+</html>
