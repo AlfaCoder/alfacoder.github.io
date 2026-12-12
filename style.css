@@ -19,7 +19,6 @@ h1,h2,h3{color:var(--ink);margin:0;font-weight:600;letter-spacing:-.02em}
 p{margin:0 0 1em}
 ul,ol{margin:0;padding:0;list-style:none}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--ink);color:var(--bg);padding:8px 12px;z-index:10}
-.proto{font:400 12px/1.4 var(--mono);color:var(--dim);border-bottom:1px solid var(--line);padding:8px max(6vw,16px)}
 
 /* Lichtkegel, der der Maus folgt (nur Desktop) */
 .spot{pointer-events:none;position:fixed;inset:0;z-index:0;background:radial-gradient(600px at var(--x,50%) var(--y,20%),rgba(255,255,255,.055),transparent 80%)}
